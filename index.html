@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bossRianne — Nail Salon Staff Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#edf7ee;--bg2:#e0f2e1;--surface:#fff;--surface2:#f2faf2;
+  --border:#b6ddb8;--border2:#cce8cd;
+  --green-dark:#2d7a35;--green-mid:#3d9e47;--green-light:#5dbf67;
+  --green-pale:#c8eac9;--green-accent:#1a5e21;
+  --pink:#e05c9a;--purple:#7c52cc;--teal:#1a9e8a;
+  --yellow:#c8940a;--coral:#d45a30;
+  --dave:#1a9e8a;--jeremiah:#c0406e;--raniel:#6644bb;
+  --yrhavon:#b07d08;--karl:#c04a25;
+  --text:#1a2e1b;--text2:#2e4d30;--muted:#5a7d5c;--white:#fff;
+  --accent-green:#2a9e35;--accent-red:#c0303a;--accent-yellow:#c8940a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;font-size:15px;height:100vh;overflow:hidden;display:flex;background-image:radial-gradient(ellipse at 10% 80%,rgba(93,191,103,.18) 0%,transparent 55%),radial-gradient(ellipse at 90% 10%,rgba(45,122,53,.10) 0%,transparent 50%);}
+
+/* ── SIDEBAR ── */
+.sidebar{width:240px;min-width:240px;background:var(--green-dark);display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:3px 0 16px rgba(45,122,53,.18);}
+.sidebar::after{content:'';position:absolute;bottom:-80px;right:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.07),transparent 70%);pointer-events:none;}
+.logo{padding:24px 22px 20px;border-bottom:1px solid rgba(255,255,255,.15);position:relative;}
+.logo-boss{font-size:10px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:2px;display:block;}
+.logo-name{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;font-style:italic;color:#fff;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,.2);}
+.logo-sub{font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.4);margin-top:5px;text-transform:uppercase;}
+.logo-gem{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:24px;animation:sparkle 2.8s ease-in-out infinite;}
+@keyframes sparkle{0%,100%{transform:translateY(-50%) scale(1) rotate(0deg);opacity:1;}50%{transform:translateY(-50%) scale(1.2) rotate(12deg);opacity:.7;}}
+.nav{flex:1;padding:14px 0;overflow-y:auto;}
+.nav-section{padding:10px 22px 4px;font-size:9px;font-weight:800;letter-spacing:3px;color:rgba(255,255,255,.4);text-transform:uppercase;}
+.nav-item{display:flex;align-items:center;gap:11px;padding:10px 22px;cursor:pointer;color:rgba(255,255,255,.65);transition:all .2s;border-left:3px solid transparent;font-size:13px;font-weight:700;}
+.nav-item:hover{color:#fff;background:rgba(255,255,255,.1);}
+.nav-item.active{color:#fff;border-left-color:#9eeaa2;background:rgba(255,255,255,.15);font-weight:800;}
+.nav-icon{width:20px;text-align:center;font-size:16px;}
+.staff-card{margin:14px;padding:14px 16px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);border-radius:14px;}
+.logged-name{font-size:13px;color:#fff;margin-bottom:3px;font-weight:700;}
+.logged-role{font-size:9px;color:rgba(255,255,255,.5);letter-spacing:2px;text-transform:uppercase;font-weight:600;}
+.online-dot{width:8px;height:8px;border-radius:50%;background:#9eeaa2;display:inline-block;margin-right:6px;box-shadow:0 0 6px #9eeaa2;animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 4px #9eeaa2;}50%{box-shadow:0 0 12px #9eeaa2,0 0 24px rgba(158,234,162,.4);}}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.topbar{height:64px;border-bottom:2px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:12px;background:var(--surface);box-shadow:0 2px 8px rgba(45,122,53,.08);flex-shrink:0;}
+.topbar-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--green-dark);flex:1;}
+.date-nav{display:flex;align-items:center;gap:7px;}
+.date-btn{background:var(--surface2);border:2px solid var(--border);color:var(--green-dark);width:33px;height:33px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:800;transition:all .15s;}
+.date-btn:hover{border-color:var(--green-mid);background:var(--green-pale);}
+.current-date{font-size:13px;color:var(--text2);font-weight:700;min-width:190px;text-align:center;}
+.view-toggle{display:flex;border:2px solid var(--border);border-radius:10px;overflow:hidden;}
+.view-btn{padding:6px 14px;background:none;border:none;color:var(--muted);cursor:pointer;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;transition:all .15s;}
+.view-btn.active{background:var(--green-dark);color:#fff;}
+.view-btn:not(.active):hover{background:var(--green-pale);color:var(--green-dark);}
+.btn-primary{background:var(--green-dark);color:#fff;border:none;padding:9px 20px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer;border-radius:10px;transition:all .15s;box-shadow:0 3px 10px rgba(45,122,53,.25);white-space:nowrap;}
+.btn-primary:hover{background:var(--green-mid);transform:translateY(-1px);}
+.btn-secondary{background:var(--surface2);color:var(--green-dark);border:2px solid var(--border);padding:8px 18px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;border-radius:10px;transition:all .15s;white-space:nowrap;}
+.btn-secondary:hover{border-color:var(--green-mid);background:var(--green-pale);}
+.btn-danger{background:#fde0e2;color:var(--accent-red);border:2px solid #f0b0b5;padding:8px 16px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;border-radius:10px;transition:all .15s;}
+.btn-danger:hover{background:#fac8cb;}
+
+/* ── VIEWS ── */
+.view{display:none;flex:1;overflow:hidden;flex-direction:column;}
+.view.active{display:flex;}
+.view-body{flex:1;overflow-y:auto;padding:24px;}
+.view-body::-webkit-scrollbar{width:6px;}
+.view-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+
+/* ── CALENDAR ── */
+#view-calendar{flex-direction:column;}
+.calendar-wrap{flex:1;display:flex;overflow:hidden;}
+.schedule-grid{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.grid-header{display:grid;grid-template-columns:60px repeat(5,1fr);border-bottom:2px solid var(--border);background:var(--surface);min-height:58px;flex-shrink:0;}
+.time-col-head{border-right:2px solid var(--border);}
+.staff-head{padding:10px 10px;border-right:2px solid var(--border);display:flex;align-items:center;gap:8px;background:var(--surface);}
+.staff-head:hover{background:var(--surface2);}
+.staff-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0;border:2.5px solid;}
+.staff-info .sname{font-size:12px;color:var(--text);font-weight:800;}
+.staff-info .slots{font-size:10px;color:var(--muted);margin-top:1px;font-weight:600;}
+.grid-body{flex:1;overflow-y:auto;display:grid;grid-template-columns:60px repeat(5,1fr);align-content:start;position:relative;background:var(--bg2);}
+.time-label{padding:7px 5px 0;height:74px;display:flex;align-items:flex-start;font-size:10px;font-weight:700;color:var(--muted);border-right:2px solid var(--border);border-bottom:1px solid var(--border2);background:var(--surface);}
+.time-slot{height:74px;border-right:1px solid var(--border2);border-bottom:1px solid var(--border2);position:relative;cursor:pointer;transition:background .1s;background:var(--surface);}
+.time-slot:hover{background:#e8f5e9;}
+.time-slot.half-line::after{content:'';position:absolute;top:50%;left:8%;right:8%;height:1px;background:var(--border2);}
+.appt{position:absolute;left:3px;right:3px;border-radius:7px;padding:5px 8px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s;border-left:4px solid;z-index:1;}
+.appt:hover{transform:translateX(2px) translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.15);}
+.appt.dave{background:#d0f5ef;border-left-color:var(--dave);}
+.appt.jeremiah{background:#fce4ef;border-left-color:var(--jeremiah);}
+.appt.raniel{background:#ede5fb;border-left-color:var(--raniel);}
+.appt.yrhavon{background:#fef6db;border-left-color:var(--yrhavon);}
+.appt.karl{background:#fdeee8;border-left-color:var(--karl);}
+.appt-client{font-size:11px;color:var(--text);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.appt-service{font-size:10px;color:var(--text2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;}
+.appt-time{font-size:9px;color:var(--muted);margin-top:1px;font-weight:600;}
+.now-line{position:absolute;left:0;right:0;height:2.5px;background:var(--accent-red);z-index:10;pointer-events:none;box-shadow:0 0 6px rgba(192,48,58,.4);}
+.now-line::before{content:'';position:absolute;left:-5px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--accent-red);box-shadow:0 0 6px rgba(192,48,58,.5);}
+
+/* RIGHT PANEL */
+.right-panel{width:290px;min-width:290px;border-left:2px solid var(--border);background:var(--surface);display:flex;flex-direction:column;overflow:hidden;}
+.panel-tabs{display:flex;border-bottom:2px solid var(--border);flex-shrink:0;}
+.panel-tab{flex:1;padding:13px 6px;text-align:center;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:all .15s;}
+.panel-tab.active{color:var(--green-dark);border-bottom-color:var(--green-dark);}
+.panel-tab:hover:not(.active){color:var(--text);background:var(--surface2);}
+.panel-body{flex:1;overflow-y:auto;padding:16px;}
+
+/* CARDS / COMMON */
+.card{background:var(--surface2);border:2px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px;transition:border-color .15s,transform .1s,box-shadow .15s;}
+.card:hover{border-color:var(--green-mid);box-shadow:0 3px 12px rgba(45,122,53,.1);}
+.card.selected{border-color:var(--green-dark);background:#e8f5e9;}
+.section-title{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--green-dark);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:8px;}
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+.stat-card{background:var(--surface2);border:2px solid var(--border);padding:13px;border-radius:12px;transition:border-color .15s,transform .1s;}
+.stat-card:hover{border-color:var(--green-mid);transform:translateY(-1px);}
+.stat-num{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;line-height:1;margin-bottom:3px;}
+.stat-label{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:800;}
+.detail-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:7px;font-size:13px;}
+.detail-row .label{color:var(--muted);min-width:58px;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding-top:1px;}
+.detail-row .val{color:var(--text);font-weight:700;line-height:1.3;}
+.divider-row{border:none;border-top:1px dashed var(--border);margin:8px 0;}
+.client-name-big{font-family:'Playfair Display',serif;font-size:18px;color:var(--green-accent);font-weight:700;line-height:1.1;}
+.status-badge{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:20px;flex-shrink:0;}
+.status-badge.confirmed{background:#d4f0d5;color:#1a6e22;border:1.5px solid #8ecf90;}
+.status-badge.pending{background:#fef3cd;color:#8a6000;border:1.5px solid #f0c84a;}
+.status-badge.cancelled{background:#fde0e2;color:#9e1a22;border:1.5px solid #f08490;}
+.status-badge.walkin{background:#e8e0fc;color:#4a2a9e;border:1.5px solid #a090e0;}
+.status-badge.done{background:#e0f2e1;color:var(--green-dark);border:1.5px solid var(--border);}
+.appt-detail-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:8px;}
+.action-row{display:flex;gap:7px;margin-top:12px;}
+.action-btn{flex:1;padding:8px;font-family:'Nunito',sans-serif;font-size:11px;font-weight:800;cursor:pointer;transition:all .15s;text-align:center;border-radius:8px;letter-spacing:.3px;}
+.action-btn.outline{background:var(--surface);border:2px solid var(--border);color:var(--muted);}
+.action-btn.outline:hover{border-color:var(--green-mid);color:var(--green-dark);background:var(--green-pale);}
+.action-btn.danger{background:var(--surface);border:2px solid #f0b0b5;color:var(--accent-red);}
+.action-btn.danger:hover{background:#fde0e2;}
+.action-btn.success{background:#d4f0d5;border:2px solid #8ecf90;color:#1a6e22;}
+.action-btn.success:hover{background:#b8e8ba;}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.5px;}
+.badge-green{background:#d4f0d5;color:#1a6e22;}
+.badge-yellow{background:#fef3cd;color:#8a6000;}
+.badge-red{background:#fde0e2;color:#9e1a22;}
+.badge-purple{background:#e8e0fc;color:#4a2a9e;}
+.badge-teal{background:#d0f5ef;color:#1a6e22;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,40,12,.45);backdrop-filter:blur(5px);z-index:100;display:none;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;animation:fadeIn .2s ease;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes slideUp{from{transform:translateY(24px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.modal{background:var(--surface);border:2px solid var(--border);width:500px;max-width:95vw;max-height:92vh;overflow-y:auto;border-radius:18px;animation:slideUp .22s ease;box-shadow:0 20px 60px rgba(10,60,12,.25);}
+.modal-header{padding:20px 26px;border-bottom:2px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--surface2);border-radius:18px 18px 0 0;}
+.modal-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--green-dark);}
+.modal-close{background:var(--bg2);border:2px solid var(--border);color:var(--muted);font-size:20px;cursor:pointer;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;transition:all .15s;}
+.modal-close:hover{color:var(--accent-red);border-color:#f0b0b5;background:#fde0e2;}
+.modal-body{padding:22px 26px;}
+.modal-footer{padding:16px 26px;border-top:2px solid var(--border);display:flex;gap:10px;justify-content:flex-end;background:var(--surface2);border-radius:0 0 18px 18px;}
+.form-group{margin-bottom:18px;}
+.form-label{display:block;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--green-dark);margin-bottom:7px;}
+.form-input,.form-select{width:100%;background:var(--surface2);border:2px solid var(--border);color:var(--text);padding:11px 14px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;outline:none;transition:border-color .15s,box-shadow .15s;appearance:none;border-radius:10px;}
+.form-input:focus,.form-select:focus{border-color:var(--green-mid);box-shadow:0 0 0 3px rgba(61,158,71,.15);}
+.form-input::placeholder{color:var(--muted);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.btn-ghost{background:var(--surface);border:2px solid var(--border);color:var(--muted);padding:10px 22px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;border-radius:10px;transition:all .15s;}
+.btn-ghost:hover{border-color:var(--muted);color:var(--text);}
+.service-pills{display:flex;flex-wrap:wrap;gap:7px;}
+.service-pill{padding:6px 13px;border:2px solid var(--border);font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;transition:all .15s;border-radius:20px;}
+.service-pill:hover{border-color:var(--green-mid);color:var(--green-dark);background:var(--green-pale);}
+.service-pill.selected{background:var(--green-pale);border-color:var(--green-dark);color:var(--green-dark);}
+.toast{position:fixed;bottom:26px;right:26px;background:var(--surface);border:2px solid var(--border);border-left:4px solid var(--accent-green);padding:13px 20px;font-size:14px;font-weight:700;color:var(--green-dark);z-index:200;border-radius:12px;box-shadow:0 8px 28px rgba(45,122,53,.2);display:none;}
+.toast.show{display:block;animation:slideUp .3s ease;}
+
+/* ── WALK-IN QUEUE VIEW ── */
+.queue-grid{display:grid;grid-template-columns:1fr 340px;gap:20px;height:100%;}
+.queue-list{display:flex;flex-direction:column;gap:12px;}
+.queue-card{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:14px;transition:all .2s;cursor:pointer;}
+.queue-card:hover{border-color:var(--green-mid);box-shadow:0 4px 14px rgba(45,122,53,.12);}
+.queue-card.serving{border-color:var(--accent-green);background:#e8f5e9;}
+.queue-card.waiting{border-color:var(--border);}
+.queue-num{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--green-dark);width:44px;text-align:center;flex-shrink:0;}
+.queue-info{flex:1;}
+.queue-name{font-size:16px;font-weight:800;color:var(--text);margin-bottom:3px;}
+.queue-service{font-size:13px;color:var(--muted);font-weight:600;}
+.queue-meta{display:flex;gap:10px;margin-top:6px;align-items:center;}
+.queue-time{font-size:12px;font-weight:800;color:var(--accent-yellow);background:#fef3cd;padding:3px 9px;border-radius:20px;}
+.queue-arrived{font-size:11px;color:var(--muted);font-weight:600;}
+.queue-actions{display:flex;flex-direction:column;gap:7px;}
+.queue-panel{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:20px;height:fit-content;}
+.queue-panel h3{font-family:'Playfair Display',serif;font-size:18px;color:var(--green-dark);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+.queue-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+.qstat{background:var(--surface2);border:2px solid var(--border);border-radius:10px;padding:12px;text-align:center;}
+.qstat-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;}
+.qstat-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:800;}
+.add-walkin-form{display:flex;flex-direction:column;gap:12px;}
+
+/* ── CLIENTS VIEW ── */
+.clients-grid{display:grid;grid-template-columns:1fr 320px;gap:20px;height:100%;}
+.clients-list{display:flex;flex-direction:column;gap:0;}
+.client-row{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;transition:all .2s;}
+.client-row:hover{border-color:var(--green-mid);box-shadow:0 3px 10px rgba(45,122,53,.1);}
+.client-row.selected{border-color:var(--green-dark);background:#e8f5e9;}
+.client-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;flex-shrink:0;color:#fff;}
+.client-main{flex:1;}
+.client-name{font-size:15px;font-weight:800;color:var(--text);margin-bottom:2px;}
+.client-sub{font-size:12px;color:var(--muted);font-weight:600;}
+.loyalty-bar-wrap{margin:8px 0 4px;}
+.loyalty-bar-bg{background:var(--border2);border-radius:10px;height:10px;overflow:hidden;}
+.loyalty-bar-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--green-mid),var(--green-light));transition:width .6s ease;}
+.loyalty-stars{font-size:16px;letter-spacing:2px;}
+.client-detail-panel{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:20px;overflow-y:auto;height:fit-content;max-height:100%;}
+.client-detail-panel h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--green-dark);margin-bottom:4px;}
+.history-item{background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:10px 14px;margin-bottom:8px;}
+.history-date{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.history-service{font-size:13px;font-weight:700;color:var(--text);}
+.history-amount{font-size:13px;font-weight:800;color:var(--green-dark);float:right;}
+.points-box{background:linear-gradient(135deg,var(--green-dark),var(--green-mid));color:#fff;border-radius:12px;padding:16px;margin-bottom:14px;text-align:center;}
+.points-num{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;line-height:1;}
+.points-label{font-size:11px;opacity:.8;letter-spacing:2px;text-transform:uppercase;margin-top:3px;}
+
+/* ── STAFF VIEW ── */
+.staff-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+.staff-card-big{background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:0;overflow:hidden;transition:all .2s;}
+.staff-card-big:hover{border-color:var(--green-mid);box-shadow:0 6px 20px rgba(45,122,53,.12);}
+.staff-card-header{padding:18px 18px 14px;display:flex;align-items:center;gap:14px;}
+.staff-avatar-big{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;flex-shrink:0;border:3px solid;color:#fff;}
+.staff-card-info{flex:1;}
+.staff-card-name{font-size:18px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px;}
+.staff-card-role{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px;}
+.edit-name-input{font-size:16px;font-weight:800;color:var(--text);border:2px solid var(--green-mid);border-radius:8px;padding:4px 10px;font-family:'Nunito',sans-serif;outline:none;width:140px;}
+.staff-card-body{padding:0 18px 18px;}
+.shift-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.shift-day{font-size:11px;font-weight:800;color:var(--green-dark);width:36px;text-transform:uppercase;letter-spacing:1px;}
+.shift-bar{flex:1;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;}
+.shift-time{font-size:12px;font-weight:700;color:var(--text);}
+.shift-off{font-size:12px;font-weight:700;color:var(--muted);font-style:italic;}
+.shift-badge{font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;}
+.shift-edit-btn{background:none;border:1px solid var(--border);border-radius:6px;color:var(--muted);padding:4px 8px;font-size:11px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;transition:all .15s;}
+.shift-edit-btn:hover{border-color:var(--green-mid);color:var(--green-dark);}
+.staff-stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--border2);}
+.staff-mini-stat{text-align:center;}
+.staff-mini-num{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--green-dark);}
+.staff-mini-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:800;}
+
+/* ── SERVICES VIEW ── */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.service-card{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:0;overflow:hidden;transition:all .2s;}
+.service-card:hover{border-color:var(--green-mid);box-shadow:0 4px 16px rgba(45,122,53,.12);}
+.service-card-header{padding:14px 16px 10px;display:flex;align-items:center;gap:10px;}
+.service-icon{font-size:28px;}
+.service-name-wrap{flex:1;}
+.service-name{font-size:15px;font-weight:800;color:var(--text);}
+.service-cat{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-top:1px;}
+.service-card-body{padding:0 16px 14px;}
+.service-field{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.service-field label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);width:70px;}
+.service-input{flex:1;background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:6px 10px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--text);outline:none;transition:border-color .15s;}
+.service-input:focus{border-color:var(--green-mid);}
+.service-card-footer{padding:10px 16px 14px;display:flex;gap:8px;}
+.toggle-switch{position:relative;width:46px;height:26px;flex-shrink:0;}
+.toggle-switch input{opacity:0;width:0;height:0;}
+.toggle-slider{position:absolute;cursor:pointer;inset:0;background:var(--border);border-radius:26px;transition:.3s;}
+.toggle-slider:before{content:'';position:absolute;height:20px;width:20px;left:3px;bottom:3px;background:white;border-radius:50%;transition:.3s;}
+input:checked+.toggle-slider{background:var(--green-mid);}
+input:checked+.toggle-slider:before{transform:translateX(20px);}
+
+/* ── DAILY SUMMARY ── */
+.summary-header-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.summary-stat{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:18px;transition:all .2s;}
+.summary-stat:hover{border-color:var(--green-mid);transform:translateY(-2px);box-shadow:0 6px 18px rgba(45,122,53,.12);}
+.summary-stat-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;line-height:1;margin-bottom:5px;}
+.summary-stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:800;}
+.summary-stat-change{font-size:12px;font-weight:700;margin-top:5px;}
+.change-up{color:var(--accent-green);}
+.change-down{color:var(--accent-red);}
+.chart-tabs{display:flex;gap:0;border:2px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px;width:fit-content;}
+.chart-tab{padding:8px 20px;background:none;border:none;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;transition:all .15s;}
+.chart-tab.active{background:var(--green-dark);color:#fff;}
+.chart-tab:not(.active):hover{background:var(--green-pale);color:var(--green-dark);}
+.chart-area{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:20px;margin-bottom:20px;}
+.chart-title{font-size:13px;font-weight:800;color:var(--text2);margin-bottom:14px;}
+canvas{display:block;width:100%!important;}
+.summary-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.top-table{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:18px;}
+.top-table h4{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--green-dark);margin-bottom:12px;}
+.top-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border2);}
+.top-row:last-child{border-bottom:none;}
+.top-rank{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--green-light);width:24px;}
+.top-name{flex:1;font-size:13px;font-weight:700;}
+.top-val{font-size:13px;font-weight:800;color:var(--green-dark);}
+.mini-bar-wrap{flex:1;background:var(--border2);border-radius:10px;height:8px;overflow:hidden;margin-left:8px;}
+.mini-bar{height:100%;border-radius:10px;background:var(--green-mid);}
+
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">
+    <span class="logo-boss">boss</span>
+    <div class="logo-name">Rianne</div>
+    <div class="logo-sub">Staff Portal · Nail Studio</div>
+    <span class="logo-gem">💎</span>
+  </div>
+  <nav class="nav">
+    <div class="nav-section">Schedule</div>
+    <div class="nav-item active" onclick="showView('calendar',this)"><span class="nav-icon">🗓</span> Calendar</div>
+    <div class="nav-item" onclick="showView('walkin',this)"><span class="nav-icon">⏳</span> Walk-in Queue</div>
+    <div class="nav-section" style="margin-top:8px">Management</div>
+    <div class="nav-item" onclick="showView('clients',this)"><span class="nav-icon">👤</span> Clients</div>
+    <div class="nav-item" onclick="showView('staff',this)"><span class="nav-icon">💅</span> Staff & Shifts</div>
+    <div class="nav-item" onclick="showView('services',this)"><span class="nav-icon">✨</span> Services & Pricing</div>
+    <div class="nav-section" style="margin-top:8px">Reports</div>
+    <div class="nav-item" onclick="showView('reports',this)"><span class="nav-icon">📊</span> Daily Summary</div>
+  </nav>
+  <div class="staff-card">
+    <div style="margin-bottom:4px"><span class="online-dot"></span><span class="logged-name">Maria Reyes</span></div>
+    <div class="logged-role">Admin · On Duty</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- ══════════ CALENDAR VIEW ══════════ -->
+<div id="view-calendar" class="view active" style="flex-direction:column;">
+  <div class="topbar">
+    <div class="topbar-title">Today's Schedule 💅</div>
+    <div class="date-nav">
+      <button class="date-btn" onclick="changeDay(-1)">‹</button>
+      <div class="current-date" id="display-date"></div>
+      <button class="date-btn" onclick="changeDay(1)">›</button>
+      <button class="date-btn" style="width:auto;padding:0 12px;font-size:12px" onclick="goToday()">Today</button>
+    </div>
+    <div class="view-toggle"><button class="view-btn active">Day</button><button class="view-btn">Week</button></div>
+    <button class="btn-primary" onclick="openModal()">+ New Appointment</button>
+  </div>
+  <div class="calendar-wrap">
+    <div class="schedule-grid">
+      <div class="grid-header">
+        <div class="time-col-head"></div>
+        <div class="staff-head"><div class="staff-avatar" style="background:#d0f5ef;color:var(--dave);border-color:var(--dave)">DV</div><div class="staff-info"><div class="sname">Dave</div><div class="slots">4 booked</div></div></div>
+        <div class="staff-head"><div class="staff-avatar" style="background:#fce4ef;color:var(--jeremiah);border-color:var(--jeremiah)">JR</div><div class="staff-info"><div class="sname">Jeremiah</div><div class="slots">5 booked</div></div></div>
+        <div class="staff-head"><div class="staff-avatar" style="background:#ede5fb;color:var(--raniel);border-color:var(--raniel)">RN</div><div class="staff-info"><div class="sname">Raniel</div><div class="slots">3 booked</div></div></div>
+        <div class="staff-head"><div class="staff-avatar" style="background:#fef6db;color:var(--yrhavon);border-color:var(--yrhavon)">YH</div><div class="staff-info"><div class="sname">Yrhavon</div><div class="slots">4 booked</div></div></div>
+        <div class="staff-head"><div class="staff-avatar" style="background:#fdeee8;color:var(--karl);border-color:var(--karl)">KL</div><div class="staff-info"><div class="sname">Karl</div><div class="slots">2 booked</div></div></div>
+      </div>
+      <div class="grid-body" id="grid-body"></div>
+    </div>
+    <div class="right-panel">
+      <div class="panel-tabs">
+        <div class="panel-tab active" onclick="switchTab(this,'tab-today')">Today</div>
+        <div class="panel-tab" onclick="switchTab(this,'tab-queue')">Queue</div>
+      </div>
+      <div class="panel-body" id="tab-today">
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-num" style="color:var(--green-dark)">18</div><div class="stat-label">Appointments</div></div>
+          <div class="stat-card"><div class="stat-num" style="color:var(--purple)">4</div><div class="stat-label">Walk-ins</div></div>
+          <div class="stat-card"><div class="stat-num" style="color:var(--accent-green)">13</div><div class="stat-label">Confirmed</div></div>
+          <div class="stat-card"><div class="stat-num" style="color:var(--accent-red)">1</div><div class="stat-label">Cancelled</div></div>
+        </div>
+        <div class="section-title"><span>💅</span> Upcoming</div>
+        <!-- Card 1 -->
+        <div class="card selected" onclick="selectAppt(this)">
+          <div class="appt-detail-top"><div class="client-name-big">Sofia Reyes</div><span class="status-badge confirmed">Confirmed</span></div>
+          <div class="detail-row"><span class="label">Service</span><span class="val">Gel Manicure + Nail Art</span></div>
+          <div class="detail-row"><span class="label">Time</span><span class="val">11:00 AM — 12:30 PM</span></div>
+          <hr class="divider-row">
+          <div class="detail-row"><span class="label">Contact</span><span class="val">0917 123 4567</span></div>
+          <div class="detail-row"><span class="label">Staff</span><span class="val" style="color:var(--dave);font-weight:800">● Dave</span></div>
+          <div class="action-row"><button class="action-btn success">✓ Check-in</button><button class="action-btn outline" onclick="openModal()">✎ Edit</button><button class="action-btn danger">✕</button></div>
+        </div>
+        <!-- Card 2 -->
+        <div class="card" onclick="selectAppt(this)">
+          <div class="appt-detail-top"><div class="client-name-big">Lia Santos</div><span class="status-badge pending">Pending</span></div>
+          <div class="detail-row"><span class="label">Service</span><span class="val">Classic Pedicure</span></div>
+          <div class="detail-row"><span class="label">Time</span><span class="val">12:00 PM — 1:00 PM</span></div>
+          <hr class="divider-row">
+          <div class="detail-row"><span class="label">Contact</span><span class="val">0918 234 5678</span></div>
+          <div class="detail-row"><span class="label">Staff</span><span class="val" style="color:var(--jeremiah);font-weight:800">● Jeremiah</span></div>
+          <div class="action-row"><button class="action-btn success">✓ Confirm</button><button class="action-btn outline">✎ Edit</button><button class="action-btn danger">✕</button></div>
+        </div>
+        <!-- Card 3 -->
+        <div class="card" onclick="selectAppt(this)">
+          <div class="appt-detail-top"><div class="client-name-big">Dana Flores</div><span class="status-badge walkin">Walk-in</span></div>
+          <div class="detail-row"><span class="label">Service</span><span class="val">Nail Extensions</span></div>
+          <div class="detail-row"><span class="label">Time</span><span class="val">1:30 PM — 3:00 PM</span></div>
+          <hr class="divider-row">
+          <div class="detail-row"><span class="label">Contact</span><span class="val">0919 345 6789</span></div>
+          <div class="detail-row"><span class="label">Staff</span><span class="val" style="color:var(--raniel);font-weight:800">● Raniel</span></div>
+          <div class="action-row"><button class="action-btn success">✓ Seat</button><button class="action-btn outline">✎ Edit</button><button class="action-btn danger">✕</button></div>
+        </div>
+      </div>
+      <div class="panel-body" id="tab-queue" style="display:none">
+        <div class="section-title"><span>⏳</span> Walk-in Queue</div>
+        <div class="card" style="display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:8px;">
+          <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--green-dark);width:30px;text-align:center;">1</div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:800">Karen Uy</div><div style="font-size:11px;color:var(--muted);font-weight:600">Gel Pedicure</div></div>
+          <div style="text-align:right"><div style="font-size:12px;font-weight:800;color:var(--accent-yellow)">~15 min</div><div style="font-size:10px;color:var(--muted)">10:43 AM</div></div>
+        </div>
+        <div class="card" style="display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:8px;">
+          <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--green-dark);width:30px;text-align:center;">2</div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:800">Mia Diaz</div><div style="font-size:11px;color:var(--muted);font-weight:600">Classic Manicure</div></div>
+          <div style="text-align:right"><div style="font-size:12px;font-weight:800;color:var(--accent-yellow)">~35 min</div><div style="font-size:10px;color:var(--muted)">10:51 AM</div></div>
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:12px" onclick="openModal()">+ Add Walk-in</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ WALK-IN QUEUE VIEW ══════════ -->
+<div id="view-walkin" class="view">
+  <div class="topbar">
+    <div class="topbar-title">Walk-in Queue ⏳</div>
+    <div style="font-size:13px;font-weight:700;color:var(--muted)">Live • Updated just now</div>
+    <button class="btn-primary" onclick="openWalkinModal()">+ Add Walk-in</button>
+  </div>
+  <div class="view-body">
+    <div class="queue-grid">
+      <div>
+        <div class="queue-stats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">
+          <div class="qstat" style="background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:14px;text-align:center;">
+            <div class="qstat-num" style="color:var(--green-dark)">4</div><div class="qstat-label">In Queue</div>
+          </div>
+          <div class="qstat" style="background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:14px;text-align:center;">
+            <div class="qstat-num" style="color:var(--accent-green)">2</div><div class="qstat-label">Being Served</div>
+          </div>
+          <div class="qstat" style="background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:14px;text-align:center;">
+            <div class="qstat-num" style="color:var(--accent-yellow)">~28</div><div class="qstat-label">Avg Wait (min)</div>
+          </div>
+          <div class="qstat" style="background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:14px;text-align:center;">
+            <div class="qstat-num" style="color:var(--purple)">9</div><div class="qstat-label">Served Today</div>
+          </div>
+        </div>
+        <div class="section-title"><span>🟢</span> Now Serving</div>
+        <div class="queue-card serving" style="margin-bottom:12px;">
+          <div class="queue-num" style="color:var(--accent-green)">★</div>
+          <div class="queue-info">
+            <div class="queue-name">Karen Uy</div>
+            <div class="queue-service">Gel Pedicure · Dave</div>
+            <div class="queue-meta"><span class="queue-time">In Progress</span><span class="queue-arrived">Started 10:50 AM</span></div>
+          </div>
+          <div class="queue-actions"><button class="action-btn success" style="padding:7px 14px;font-size:12px;flex:none;">✓ Done</button></div>
+        </div>
+        <div class="queue-card serving" style="margin-bottom:18px;">
+          <div class="queue-num" style="color:var(--accent-green)">★</div>
+          <div class="queue-info">
+            <div class="queue-name">Mia Diaz</div>
+            <div class="queue-service">Classic Manicure · Jeremiah</div>
+            <div class="queue-meta"><span class="queue-time">In Progress</span><span class="queue-arrived">Started 11:00 AM</span></div>
+          </div>
+          <div class="queue-actions"><button class="action-btn success" style="padding:7px 14px;font-size:12px;flex:none;">✓ Done</button></div>
+        </div>
+        <div class="section-title"><span>⏳</span> Waiting</div>
+        <div class="queue-card waiting" style="margin-bottom:10px;">
+          <div class="queue-num">1</div>
+          <div class="queue-info">
+            <div class="queue-name">Trisha Co</div>
+            <div class="queue-service">Nail Art (2 nails)</div>
+            <div class="queue-meta"><span class="queue-time">~20 min wait</span><span class="queue-arrived">Arrived 11:02 AM</span></div>
+          </div>
+          <div class="queue-actions">
+            <button class="action-btn success" style="padding:6px 12px;font-size:11px;flex:none;">Seat</button>
+            <button class="action-btn danger" style="padding:6px 10px;font-size:11px;flex:none;">✕</button>
+          </div>
+        </div>
+        <div class="queue-card waiting" style="margin-bottom:10px;">
+          <div class="queue-num">2</div>
+          <div class="queue-info">
+            <div class="queue-name">Bea Lim</div>
+            <div class="queue-service">Nail Extensions</div>
+            <div class="queue-meta"><span class="queue-time">~45 min wait</span><span class="queue-arrived">Arrived 11:15 AM</span></div>
+          </div>
+          <div class="queue-actions">
+            <button class="action-btn success" style="padding:6px 12px;font-size:11px;flex:none;">Seat</button>
+            <button class="action-btn danger" style="padding:6px 10px;font-size:11px;flex:none;">✕</button>
+          </div>
+        </div>
+        <div class="queue-card waiting" style="margin-bottom:10px;">
+          <div class="queue-num">3</div>
+          <div class="queue-info">
+            <div class="queue-name">Rose Garcia</div>
+            <div class="queue-service">Gel Manicure</div>
+            <div class="queue-meta"><span class="queue-time">~1hr 5min wait</span><span class="queue-arrived">Arrived 11:28 AM</span></div>
+          </div>
+          <div class="queue-actions">
+            <button class="action-btn success" style="padding:6px 12px;font-size:11px;flex:none;">Seat</button>
+            <button class="action-btn danger" style="padding:6px 10px;font-size:11px;flex:none;">✕</button>
+          </div>
+        </div>
+        <div class="queue-card waiting">
+          <div class="queue-num">4</div>
+          <div class="queue-info">
+            <div class="queue-name">Carla Santos</div>
+            <div class="queue-service">Classic Pedicure</div>
+            <div class="queue-meta"><span class="queue-time">~1hr 30min wait</span><span class="queue-arrived">Arrived 11:40 AM</span></div>
+          </div>
+          <div class="queue-actions">
+            <button class="action-btn success" style="padding:6px 12px;font-size:11px;flex:none;">Seat</button>
+            <button class="action-btn danger" style="padding:6px 10px;font-size:11px;flex:none;">✕</button>
+          </div>
+        </div>
+      </div>
+      <!-- Side panel -->
+      <div>
+        <div class="queue-panel" style="margin-bottom:16px;">
+          <h3>➕ Add Walk-in</h3>
+          <div class="add-walkin-form">
+            <div class="form-group" style="margin-bottom:12px;"><label class="form-label">Full Name</label><input class="form-input" type="text" placeholder="Enter client full name"></div>
+            <div class="form-group" style="margin-bottom:12px;"><label class="form-label">Contact</label><input class="form-input" type="tel" placeholder="0917 000 0000"></div>
+            <div class="form-group" style="margin-bottom:12px;"><label class="form-label">Service</label>
+              <select class="form-select"><option>Gel Manicure</option><option>Classic Manicure</option><option>Gel Pedicure</option><option>Classic Pedicure</option><option>Nail Extensions</option><option>Nail Art</option><option>Removal</option><option>Paraffin Wax</option></select>
+            </div>
+            <div class="form-group" style="margin-bottom:14px;"><label class="form-label">Preferred Staff</label>
+              <select class="form-select"><option>Any Available</option><option>Dave</option><option>Jeremiah</option><option>Raniel</option><option>Yrhavon</option><option>Karl</option></select>
+            </div>
+            <button class="btn-primary" style="width:100%" onclick="showToast()">Add to Queue</button>
+          </div>
+        </div>
+        <div class="queue-panel">
+          <h3>🕐 Completed Today</h3>
+          <div class="history-item"><div class="history-date">10:00 AM<span class="history-amount" style="float:right;color:var(--green-dark)">✓ Done</span></div><div class="history-service">Ellen Cruz — Gel Manicure</div></div>
+          <div class="history-item"><div class="history-date">10:15 AM<span class="history-amount" style="float:right;color:var(--green-dark)">✓ Done</span></div><div class="history-service">Joy Tan — Classic Pedi</div></div>
+          <div class="history-item"><div class="history-date">10:30 AM<span class="history-amount" style="float:right;color:var(--green-dark)">✓ Done</span></div><div class="history-service">Anne Sy — Nail Art</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CLIENTS VIEW ══════════ -->
+<div id="view-clients" class="view">
+  <div class="topbar">
+    <div class="topbar-title">Client Directory 👤</div>
+    <input class="form-input" type="text" placeholder="🔍  Search clients..." style="width:240px;padding:8px 14px;font-size:13px;">
+    <button class="btn-primary" onclick="openModal()">+ Add Client</button>
+  </div>
+  <div class="view-body">
+    <div class="clients-grid">
+      <div class="clients-list">
+        <div class="section-title"><span>⭐</span> All Clients <span style="font-size:11px;color:var(--muted);font-weight:600;margin-left:auto;letter-spacing:0">24 total</span></div>
+        <div class="client-row selected" onclick="selectClient(this)">
+          <div class="client-avatar" style="background:var(--green-mid)">SR</div>
+          <div class="client-main">
+            <div class="client-name">Sofia Reyes <span class="badge badge-green" style="font-size:9px">VIP</span></div>
+            <div class="client-sub">Last visit: Feb 14, 2026 · Gel Manicure</div>
+            <div class="loyalty-bar-wrap"><div class="loyalty-bar-bg"><div class="loyalty-bar-fill" style="width:85%"></div></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-weight:700;margin-top:2px"><span>850 pts</span><span>Gold Member</span></div>
+          </div>
+          <div style="text-align:right"><div class="loyalty-stars">⭐⭐⭐⭐</div><div style="font-size:10px;color:var(--muted);font-weight:700;margin-top:4px">18 visits</div></div>
+        </div>
+        <div class="client-row" onclick="selectClient(this)">
+          <div class="client-avatar" style="background:var(--jeremiah)">LS</div>
+          <div class="client-main">
+            <div class="client-name">Lia Santos <span class="badge badge-yellow" style="font-size:9px">Silver</span></div>
+            <div class="client-sub">Last visit: Feb 10, 2026 · Classic Pedicure</div>
+            <div class="loyalty-bar-wrap"><div class="loyalty-bar-bg"><div class="loyalty-bar-fill" style="width:52%"></div></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-weight:700;margin-top:2px"><span>520 pts</span><span>Silver Member</span></div>
+          </div>
+          <div style="text-align:right"><div class="loyalty-stars">⭐⭐⭐</div><div style="font-size:10px;color:var(--muted);font-weight:700;margin-top:4px">9 visits</div></div>
+        </div>
+        <div class="client-row" onclick="selectClient(this)">
+          <div class="client-avatar" style="background:var(--raniel)">DF</div>
+          <div class="client-main">
+            <div class="client-name">Dana Flores <span class="badge badge-teal" style="font-size:9px">New</span></div>
+            <div class="client-sub">Last visit: Feb 18, 2026 · Nail Extensions</div>
+            <div class="loyalty-bar-wrap"><div class="loyalty-bar-bg"><div class="loyalty-bar-fill" style="width:15%"></div></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-weight:700;margin-top:2px"><span>150 pts</span><span>Bronze Member</span></div>
+          </div>
+          <div style="text-align:right"><div class="loyalty-stars">⭐</div><div style="font-size:10px;color:var(--muted);font-weight:700;margin-top:4px">2 visits</div></div>
+        </div>
+        <div class="client-row" onclick="selectClient(this)">
+          <div class="client-avatar" style="background:var(--yrhavon);color:#fff;">KU</div>
+          <div class="client-main">
+            <div class="client-name">Kim Uy <span class="badge badge-green" style="font-size:9px">VIP</span></div>
+            <div class="client-sub">Last visit: Feb 16, 2026 · Gel Pedicure</div>
+            <div class="loyalty-bar-wrap"><div class="loyalty-bar-bg"><div class="loyalty-bar-fill" style="width:96%"></div></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-weight:700;margin-top:2px"><span>960 pts</span><span>Gold Member</span></div>
+          </div>
+          <div style="text-align:right"><div class="loyalty-stars">⭐⭐⭐⭐⭐</div><div style="font-size:10px;color:var(--muted);font-weight:700;margin-top:4px">24 visits</div></div>
+        </div>
+        <div class="client-row" onclick="selectClient(this)">
+          <div class="client-avatar" style="background:var(--karl)">BT</div>
+          <div class="client-main">
+            <div class="client-name">Bea Torres <span class="badge badge-yellow" style="font-size:9px">Silver</span></div>
+            <div class="client-sub">Last visit: Feb 12, 2026 · Full Nail Art</div>
+            <div class="loyalty-bar-wrap"><div class="loyalty-bar-bg"><div class="loyalty-bar-fill" style="width:63%"></div></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-weight:700;margin-top:2px"><span>630 pts</span><span>Silver Member</span></div>
+          </div>
+          <div style="text-align:right"><div class="loyalty-stars">⭐⭐⭐</div><div style="font-size:10px;color:var(--muted);font-weight:700;margin-top:4px">11 visits</div></div>
+        </div>
+      </div>
+      <!-- Client Detail -->
+      <div class="client-detail-panel">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+          <div class="client-avatar" style="background:var(--green-mid);width:56px;height:56px;font-size:20px;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;">SR</div>
+          <div>
+            <div class="client-name" style="font-size:18px;">Sofia Reyes</div>
+            <div class="client-sub">0917 123 4567 · VIP Member</div>
+            <div style="margin-top:4px"><span class="badge badge-green">Gold Member</span></div>
+          </div>
+        </div>
+        <div class="points-box">
+          <div class="points-num">850</div>
+          <div class="points-label">Loyalty Points</div>
+          <div style="font-size:12px;opacity:.8;margin-top:8px">150 pts to next reward 🎁</div>
+          <div style="background:rgba(255,255,255,.2);border-radius:10px;height:8px;margin-top:8px;overflow:hidden;"><div style="background:#fff;width:85%;height:100%;border-radius:10px;"></div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+          <div class="qstat" style="background:var(--surface2);border:2px solid var(--border);border-radius:10px;padding:12px;text-align:center;"><div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--green-dark)">18</div><div style="font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:1px">Visits</div></div>
+          <div class="qstat" style="background:var(--surface2);border:2px solid var(--border);border-radius:10px;padding:12px;text-align:center;"><div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--green-dark)">₱4.2k</div><div style="font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:1px">Total Spend</div></div>
+        </div>
+        <div style="margin-bottom:10px;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;">Notes</div>
+        <div style="background:var(--surface2);border:1.5px solid var(--border2);border-radius:10px;padding:12px;font-size:13px;font-weight:600;color:var(--text2);margin-bottom:16px;">Prefers rounded almond shape. Allergic to acetone-heavy removers. Usually comes Saturdays.</div>
+        <div class="section-title"><span>📋</span> Visit History</div>
+        <div class="history-item"><div class="history-date">Feb 14, 2026 · Dave<span class="history-amount">₱320</span></div><div class="history-service">Gel Manicure + Nail Art</div></div>
+        <div class="history-item"><div class="history-date">Jan 28, 2026 · Dave<span class="history-amount">₱280</span></div><div class="history-service">Gel Manicure</div></div>
+        <div class="history-item"><div class="history-date">Jan 14, 2026 · Raniel<span class="history-amount">₱350</span></div><div class="history-service">Gel Pedicure + Extensions</div></div>
+        <div class="history-item"><div class="history-date">Dec 28, 2025 · Dave<span class="history-amount">₱320</span></div><div class="history-service">Gel Manicure + Nail Art</div></div>
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <button class="btn-primary" style="flex:1">+ Book Appointment</button>
+          <button class="btn-secondary">✎ Edit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ STAFF & SHIFTS VIEW ══════════ -->
+<div id="view-staff" class="view">
+  <div class="topbar">
+    <div class="topbar-title">Staff & Shifts 💅</div>
+    <button class="btn-secondary">📅 Week View</button>
+    <button class="btn-primary">+ Add Staff</button>
+  </div>
+  <div class="view-body">
+    <div class="staff-grid">
+
+      <!-- Dave -->
+      <div class="staff-card-big">
+        <div class="staff-card-header">
+          <div class="staff-avatar-big" style="background:var(--dave);border-color:var(--dave)">DV</div>
+          <div class="staff-card-info">
+            <div class="staff-card-name">
+              <span id="name-dave" class="editable-name">Dave</span>
+              <button class="shift-edit-btn" onclick="editName('dave')">✎</button>
+            </div>
+            <div class="staff-card-role">Nail Technician · Full-time</div>
+          </div>
+          <span class="badge badge-green">Active</span>
+        </div>
+        <div class="staff-card-body">
+          <div class="shift-row"><div class="shift-day">MON</div><div class="shift-bar"><span class="shift-time">9:00 AM – 6:00 PM</span><span class="shift-badge badge-green">8hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">TUE</div><div class="shift-bar"><span class="shift-time">9:00 AM – 6:00 PM</span><span class="shift-badge badge-green">8hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">WED</div><div class="shift-bar"><span class="shift-time">9:00 AM – 6:00 PM</span><span class="shift-badge badge-green">8hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">THU</div><div class="shift-bar"><span class="shift-time">9:00 AM – 6:00 PM</span><span class="shift-badge badge-green">8hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">FRI</div><div class="shift-bar"><span class="shift-time">9:00 AM – 6:00 PM</span><span class="shift-badge badge-green">8hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">SAT</div><div class="shift-bar"><span class="shift-time">10:00 AM – 4:00 PM</span><span class="shift-badge badge-yellow">6hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">SUN</div><div class="shift-bar"><span class="shift-off">Day Off</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="staff-stats-row">
+            <div class="staff-mini-stat"><div class="staff-mini-num">46hr</div><div class="staff-mini-label">This Week</div></div>
+            <div class="staff-mini-stat"><div class="staff-mini-num">4.9</div><div class="staff-mini-label">Rating</div></div>
+            <div class="staff-mini-stat"><div class="staff-mini-num">28</div><div class="staff-mini-label">Clients</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jeremiah -->
+      <div class="staff-card-big">
+        <div class="staff-card-header">
+          <div class="staff-avatar-big" style="background:var(--jeremiah);border-color:var(--jeremiah)">JR</div>
+          <div class="staff-card-info">
+            <div class="staff-card-name"><span id="name-jeremiah" class="editable-name">Jeremiah</span><button class="shift-edit-btn" onclick="editName('jeremiah')">✎</button></div>
+            <div class="staff-card-role">Senior Technician · Full-time</div>
+          </div>
+          <span class="badge badge-green">Active</span>
+        </div>
+        <div class="staff-card-body">
+          <div class="shift-row"><div class="shift-day">MON</div><div class="shift-bar"><span class="shift-time">10:00 AM – 7:00 PM</span><span class="shift-badge badge-green">9hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">TUE</div><div class="shift-bar"><span class="shift-off">Day Off</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">WED</div><div class="shift-bar"><span class="shift-time">10:00 AM – 7:00 PM</span><span class="shift-badge badge-green">9hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">THU</div><div class="shift-bar"><span class="shift-time">10:00 AM – 7:00 PM</span><span class="shift-badge badge-green">9hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">FRI</div><div class="shift-bar"><span class="shift-time">10:00 AM – 7:00 PM</span><span class="shift-badge badge-green">9hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">SAT</div><div class="shift-bar"><span class="shift-time">9:00 AM – 5:00 PM</span><span class="shift-badge badge-green">8hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">SUN</div><div class="shift-bar"><span class="shift-time">10:00 AM – 4:00 PM</span><span class="shift-badge badge-yellow">6hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="staff-stats-row">
+            <div class="staff-mini-stat"><div class="staff-mini-num">50hr</div><div class="staff-mini-label">This Week</div></div>
+            <div class="staff-mini-stat"><div class="staff-mini-num">4.8</div><div class="staff-mini-label">Rating</div></div>
+            <div class="staff-mini-stat"><div class="staff-mini-num">35</div><div class="staff-mini-label">Clients</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Raniel -->
+      <div class="staff-card-big">
+        <div class="staff-card-header">
+          <div class="staff-avatar-big" style="background:var(--raniel);border-color:var(--raniel)">RN</div>
+          <div class="staff-card-info">
+            <div class="staff-card-name"><span id="name-raniel" class="editable-name">Raniel</span><button class="shift-edit-btn" onclick="editName('raniel')">✎</button></div>
+            <div class="staff-card-role">Nail Technician · Part-time</div>
+          </div>
+          <span class="badge badge-green">Active</span>
+        </div>
+        <div class="staff-card-body">
+          <div class="shift-row"><div class="shift-day">MON</div><div class="shift-bar"><span class="shift-off">Day Off</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">TUE</div><div class="shift-bar"><span class="shift-time">1:00 PM – 7:00 PM</span><span class="shift-badge badge-yellow">6hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">WED</div><div class="shift-bar"><span class="shift-time">1:00 PM – 7:00 PM</span><span class="shift-badge badge-yellow">6hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">THU</div><div class="shift-bar"><span class="shift-time">1:00 PM – 7:00 PM</span><span class="shift-badge badge-yellow">6hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">FRI</div><div class="shift-bar"><span class="shift-time">1:00 PM – 7:00 PM</span><span class="shift-badge badge-yellow">6hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">SAT</div><div class="shift-bar"><span class="shift-time">9:00 AM – 6:00 PM</span><span class="shift-badge badge-green">9hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">SUN</div><div class="shift-bar"><span class="shift-time">9:00 AM – 6:00 PM</span><span class="shift-badge badge-green">9hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="staff-stats-row">
+            <div class="staff-mini-stat"><div class="staff-mini-num">42hr</div><div class="staff-mini-label">This Week</div></div>
+            <div class="staff-mini-stat"><div class="staff-mini-num">4.7</div><div class="staff-mini-label">Rating</div></div>
+            <div class="staff-mini-stat"><div class="staff-mini-num">22</div><div class="staff-mini-label">Clients</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yrhavon -->
+      <div class="staff-card-big">
+        <div class="staff-card-header">
+          <div class="staff-avatar-big" style="background:var(--yrhavon);border-color:var(--yrhavon)">YH</div>
+          <div class="staff-card-info">
+            <div class="staff-card-name"><span id="name-yrhavon" class="editable-name">Yrhavon</span><button class="shift-edit-btn" onclick="editName('yrhavon')">✎</button></div>
+            <div class="staff-card-role">Nail Artist · Full-time</div>
+          </div>
+          <span class="badge badge-green">Active</span>
+        </div>
+        <div class="staff-card-body">
+          <div class="shift-row"><div class="shift-day">MON</div><div class="shift-bar"><span class="shift-time">9:00 AM – 6:00 PM</span><span class="shift-badge badge-green">8hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">TUE</div><div class="shift-bar"><span class="shift-time">9:00 AM – 6:00 PM</span><span class="shift-badge badge-green">8hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">WED</div><div class="shift-bar"><span class="shift-off">Day Off</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">THU</div><div class="shift-bar"><span class="shift-time">9:00 AM – 6:00 PM</span><span class="shift-badge badge-green">8hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">FRI</div><div class="shift-bar"><span class="shift-time">9:00 AM – 6:00 PM</span><span class="shift-badge badge-green">8hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">SAT</div><div class="shift-bar"><span class="shift-time">10:00 AM – 5:00 PM</span><span class="shift-badge badge-yellow">7hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">SUN</div><div class="shift-bar"><span class="shift-off">Day Off</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="staff-stats-row">
+            <div class="staff-mini-stat"><div class="staff-mini-num">47hr</div><div class="staff-mini-label">This Week</div></div>
+            <div class="staff-mini-stat"><div class="staff-mini-num">5.0</div><div class="staff-mini-label">Rating</div></div>
+            <div class="staff-mini-stat"><div class="staff-mini-num">31</div><div class="staff-mini-label">Clients</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Karl -->
+      <div class="staff-card-big">
+        <div class="staff-card-header">
+          <div class="staff-avatar-big" style="background:var(--karl);border-color:var(--karl)">KL</div>
+          <div class="staff-card-info">
+            <div class="staff-card-name"><span id="name-karl" class="editable-name">Karl</span><button class="shift-edit-btn" onclick="editName('karl')">✎</button></div>
+            <div class="staff-card-role">Nail Technician · Part-time</div>
+          </div>
+          <span class="badge badge-yellow">On Leave</span>
+        </div>
+        <div class="staff-card-body">
+          <div class="shift-row"><div class="shift-day">MON</div><div class="shift-bar"><span class="shift-time">9:00 AM – 3:00 PM</span><span class="shift-badge badge-yellow">6hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">TUE</div><div class="shift-bar"><span class="shift-time">9:00 AM – 3:00 PM</span><span class="shift-badge badge-yellow">6hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">WED</div><div class="shift-bar"><span class="shift-time">9:00 AM – 3:00 PM</span><span class="shift-badge badge-yellow">6hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">THU</div><div class="shift-bar"><span class="shift-off">Day Off</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">FRI</div><div class="shift-bar"><span class="shift-time">9:00 AM – 3:00 PM</span><span class="shift-badge badge-yellow">6hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">SAT</div><div class="shift-bar"><span class="shift-time">9:00 AM – 5:00 PM</span><span class="shift-badge badge-green">8hr</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="shift-row"><div class="shift-day">SUN</div><div class="shift-bar"><span class="shift-off">Day Off</span></div><button class="shift-edit-btn">✎</button></div>
+          <div class="staff-stats-row">
+            <div class="staff-mini-stat"><div class="staff-mini-num">32hr</div><div class="staff-mini-label">This Week</div></div>
+            <div class="staff-mini-stat"><div class="staff-mini-num">4.6</div><div class="staff-mini-label">Rating</div></div>
+            <div class="staff-mini-stat"><div class="staff-mini-num">18</div><div class="staff-mini-label">Clients</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SERVICES & PRICING VIEW ══════════ -->
+<div id="view-services" class="view">
+  <div class="topbar">
+    <div class="topbar-title">Services & Pricing ✨</div>
+    <button class="btn-secondary">Export Menu</button>
+    <button class="btn-primary" onclick="showToast()">+ Add Service</button>
+  </div>
+  <div class="view-body">
+    <div class="section-title"><span>💅</span> Manicure</div>
+    <div class="services-grid" style="margin-bottom:24px;">
+      <div class="service-card">
+        <div class="service-card-header"><div class="service-icon">💅</div><div class="service-name-wrap"><div class="service-name">Gel Manicure</div><div class="service-cat">Manicure</div></div></div>
+        <div class="service-card-body">
+          <div class="service-field"><label>Price (₱)</label><input class="service-input" value="280" type="number"></div>
+          <div class="service-field"><label>Duration</label><input class="service-input" value="60 min"></div>
+          <div class="service-field"><label>Points</label><input class="service-input" value="28" type="number"></div>
+        </div>
+        <div class="service-card-footer"><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label><span style="font-size:12px;font-weight:700;color:var(--green-dark);margin-left:4px">Active</span><button class="btn-danger" style="margin-left:auto;padding:6px 12px;font-size:11px;">Delete</button></div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-header"><div class="service-icon">🤍</div><div class="service-name-wrap"><div class="service-name">Classic Manicure</div><div class="service-cat">Manicure</div></div></div>
+        <div class="service-card-body">
+          <div class="service-field"><label>Price (₱)</label><input class="service-input" value="180" type="number"></div>
+          <div class="service-field"><label>Duration</label><input class="service-input" value="45 min"></div>
+          <div class="service-field"><label>Points</label><input class="service-input" value="18" type="number"></div>
+        </div>
+        <div class="service-card-footer"><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label><span style="font-size:12px;font-weight:700;color:var(--green-dark);margin-left:4px">Active</span><button class="btn-danger" style="margin-left:auto;padding:6px 12px;font-size:11px;">Delete</button></div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-header"><div class="service-icon">🎨</div><div class="service-name-wrap"><div class="service-name">Nail Art (per nail)</div><div class="service-cat">Manicure</div></div></div>
+        <div class="service-card-body">
+          <div class="service-field"><label>Price (₱)</label><input class="service-input" value="50" type="number"></div>
+          <div class="service-field"><label>Duration</label><input class="service-input" value="10 min/nail"></div>
+          <div class="service-field"><label>Points</label><input class="service-input" value="5" type="number"></div>
+        </div>
+        <div class="service-card-footer"><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label><span style="font-size:12px;font-weight:700;color:var(--green-dark);margin-left:4px">Active</span><button class="btn-danger" style="margin-left:auto;padding:6px 12px;font-size:11px;">Delete</button></div>
+      </div>
+    </div>
+    <div class="section-title"><span>🦶</span> Pedicure</div>
+    <div class="services-grid" style="margin-bottom:24px;">
+      <div class="service-card">
+        <div class="service-card-header"><div class="service-icon">🦶</div><div class="service-name-wrap"><div class="service-name">Gel Pedicure</div><div class="service-cat">Pedicure</div></div></div>
+        <div class="service-card-body">
+          <div class="service-field"><label>Price (₱)</label><input class="service-input" value="350" type="number"></div>
+          <div class="service-field"><label>Duration</label><input class="service-input" value="75 min"></div>
+          <div class="service-field"><label>Points</label><input class="service-input" value="35" type="number"></div>
+        </div>
+        <div class="service-card-footer"><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label><span style="font-size:12px;font-weight:700;color:var(--green-dark);margin-left:4px">Active</span><button class="btn-danger" style="margin-left:auto;padding:6px 12px;font-size:11px;">Delete</button></div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-header"><div class="service-icon">💆</div><div class="service-name-wrap"><div class="service-name">Classic Pedicure</div><div class="service-cat">Pedicure</div></div></div>
+        <div class="service-card-body">
+          <div class="service-field"><label>Price (₱)</label><input class="service-input" value="220" type="number"></div>
+          <div class="service-field"><label>Duration</label><input class="service-input" value="60 min"></div>
+          <div class="service-field"><label>Points</label><input class="service-input" value="22" type="number"></div>
+        </div>
+        <div class="service-card-footer"><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label><span style="font-size:12px;font-weight:700;color:var(--green-dark);margin-left:4px">Active</span><button class="btn-danger" style="margin-left:auto;padding:6px 12px;font-size:11px;">Delete</button></div>
+      </div>
+    </div>
+    <div class="section-title"><span>💎</span> Premium</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-card-header"><div class="service-icon">💎</div><div class="service-name-wrap"><div class="service-name">Nail Extensions</div><div class="service-cat">Premium</div></div></div>
+        <div class="service-card-body">
+          <div class="service-field"><label>Price (₱)</label><input class="service-input" value="600" type="number"></div>
+          <div class="service-field"><label>Duration</label><input class="service-input" value="90 min"></div>
+          <div class="service-field"><label>Points</label><input class="service-input" value="60" type="number"></div>
+        </div>
+        <div class="service-card-footer"><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label><span style="font-size:12px;font-weight:700;color:var(--green-dark);margin-left:4px">Active</span><button class="btn-danger" style="margin-left:auto;padding:6px 12px;font-size:11px;">Delete</button></div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-header"><div class="service-icon">🌸</div><div class="service-name-wrap"><div class="service-name">Paraffin Wax</div><div class="service-cat">Premium</div></div></div>
+        <div class="service-card-body">
+          <div class="service-field"><label>Price (₱)</label><input class="service-input" value="150" type="number"></div>
+          <div class="service-field"><label>Duration</label><input class="service-input" value="20 min"></div>
+          <div class="service-field"><label>Points</label><input class="service-input" value="15" type="number"></div>
+        </div>
+        <div class="service-card-footer"><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label><span style="font-size:12px;font-weight:700;color:var(--green-dark);margin-left:4px">Active</span><button class="btn-danger" style="margin-left:auto;padding:6px 12px;font-size:11px;">Delete</button></div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-header"><div class="service-icon">🧴</div><div class="service-name-wrap"><div class="service-name">Removal</div><div class="service-cat">Premium</div></div></div>
+        <div class="service-card-body">
+          <div class="service-field"><label>Price (₱)</label><input class="service-input" value="100" type="number"></div>
+          <div class="service-field"><label>Duration</label><input class="service-input" value="30 min"></div>
+          <div class="service-field"><label>Points</label><input class="service-input" value="10" type="number"></div>
+        </div>
+        <div class="service-card-footer"><label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label><span style="font-size:12px;font-weight:700;color:var(--muted);margin-left:4px">Inactive</span><button class="btn-danger" style="margin-left:auto;padding:6px 12px;font-size:11px;">Delete</button></div>
+      </div>
+    </div>
+    <div style="margin-top:20px;text-align:right;"><button class="btn-primary" onclick="showToast()">💾 Save All Changes</button></div>
+  </div>
+</div>
+
+<!-- ══════════ DAILY SUMMARY VIEW ══════════ -->
+<div id="view-reports" class="view">
+  <div class="topbar">
+    <div class="topbar-title">Daily Summary 📊</div>
+    <div class="chart-tabs" style="margin-bottom:0">
+      <button class="chart-tab active" onclick="switchChartPeriod(this,'daily')">Daily</button>
+      <button class="chart-tab" onclick="switchChartPeriod(this,'weekly')">Weekly</button>
+      <button class="chart-tab" onclick="switchChartPeriod(this,'monthly')">Monthly</button>
+    </div>
+    <button class="btn-secondary">⬇ Export</button>
+  </div>
+  <div class="view-body">
+    <div class="summary-header-row">
+      <div class="summary-stat">
+        <div class="summary-stat-num" style="color:var(--green-dark)">₱8,450</div>
+        <div class="summary-stat-label">Total Revenue</div>
+        <div class="summary-stat-change change-up">↑ 12% vs yesterday</div>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-stat-num" style="color:var(--purple)">22</div>
+        <div class="summary-stat-label">Appointments</div>
+        <div class="summary-stat-change change-up">↑ 3 more than avg</div>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-stat-num" style="color:var(--teal)">₱384</div>
+        <div class="summary-stat-label">Avg per Client</div>
+        <div class="summary-stat-change change-up">↑ 8% vs last week</div>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-stat-num" style="color:var(--coral)">91%</div>
+        <div class="summary-stat-label">Chair Utilization</div>
+        <div class="summary-stat-change change-down">↓ 2% vs yesterday</div>
+      </div>
+    </div>
+
+    <div class="chart-area">
+      <div class="chart-title" id="chart-title">Revenue by Hour — Today, Feb 18</div>
+      <canvas id="mainChart" height="120"></canvas>
+    </div>
+
+    <div class="summary-bottom">
+      <div class="top-table">
+        <h4>🏆 Top Services Today</h4>
+        <div class="top-row"><div class="top-rank">1</div><div><div class="top-name">Gel Manicure</div><div style="font-size:11px;color:var(--muted)">8 bookings</div></div><div class="mini-bar-wrap"><div class="mini-bar" style="width:100%"></div></div><div class="top-val" style="margin-left:10px">₱2,240</div></div>
+        <div class="top-row"><div class="top-rank">2</div><div><div class="top-name">Nail Extensions</div><div style="font-size:11px;color:var(--muted)">4 bookings</div></div><div class="mini-bar-wrap"><div class="mini-bar" style="width:68%"></div></div><div class="top-val" style="margin-left:10px">₱2,400</div></div>
+        <div class="top-row"><div class="top-rank">3</div><div><div class="top-name">Gel Pedicure</div><div style="font-size:11px;color:var(--muted)">5 bookings</div></div><div class="mini-bar-wrap"><div class="mini-bar" style="width:52%"></div></div><div class="top-val" style="margin-left:10px">₱1,750</div></div>
+        <div class="top-row"><div class="top-rank">4</div><div><div class="top-name">Classic Pedicure</div><div style="font-size:11px;color:var(--muted)">3 bookings</div></div><div class="mini-bar-wrap"><div class="mini-bar" style="width:28%"></div></div><div class="top-val" style="margin-left:10px">₱660</div></div>
+        <div class="top-row"><div class="top-rank">5</div><div><div class="top-name">Nail Art</div><div style="font-size:11px;color:var(--muted)">2 bookings</div></div><div class="mini-bar-wrap"><div class="mini-bar" style="width:18%"></div></div><div class="top-val" style="margin-left:10px">₱400</div></div>
+      </div>
+      <div class="top-table">
+        <h4>💅 Staff Performance Today</h4>
+        <div class="top-row"><div class="top-rank" style="color:var(--dave)">1</div><div><div class="top-name" style="color:var(--dave)">Dave</div><div style="font-size:11px;color:var(--muted)">6 clients</div></div><div class="mini-bar-wrap"><div class="mini-bar" style="width:100%;background:var(--dave)"></div></div><div class="top-val" style="margin-left:10px">₱2,100</div></div>
+        <div class="top-row"><div class="top-rank" style="color:var(--jeremiah)">2</div><div><div class="top-name" style="color:var(--jeremiah)">Jeremiah</div><div style="font-size:11px;color:var(--muted)">7 clients</div></div><div class="mini-bar-wrap"><div class="mini-bar" style="width:90%;background:var(--jeremiah)"></div></div><div class="top-val" style="margin-left:10px">₱2,450</div></div>
+        <div class="top-row"><div class="top-rank" style="color:var(--yrhavon)">3</div><div><div class="top-name" style="color:var(--yrhavon)">Yrhavon</div><div style="font-size:11px;color:var(--muted)">5 clients</div></div><div class="mini-bar-wrap"><div class="mini-bar" style="width:72%;background:var(--yrhavon)"></div></div><div class="top-val" style="margin-left:10px">₱1,750</div></div>
+        <div class="top-row"><div class="top-rank" style="color:var(--raniel)">4</div><div><div class="top-name" style="color:var(--raniel)">Raniel</div><div style="font-size:11px;color:var(--muted)">4 clients</div></div><div class="mini-bar-wrap"><div class="mini-bar" style="width:55%;background:var(--raniel)"></div></div><div class="top-val" style="margin-left:10px">₱1,400</div></div>
+        <div class="top-row"><div class="top-rank" style="color:var(--karl)">5</div><div><div class="top-name" style="color:var(--karl)">Karl</div><div style="font-size:11px;color:var(--muted)">2 clients</div></div><div class="mini-bar-wrap"><div class="mini-bar" style="width:30%;background:var(--karl)"></div></div><div class="top-val" style="margin-left:10px">₱750</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<!-- APPOINTMENT MODAL -->
+<div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">✨ New Appointment</div><button class="modal-close" onclick="closeModal()">×</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Client Full Name</label><input class="form-input" type="text" placeholder="Enter client full name"></div>
+      <div class="form-group"><label class="form-label">Select Service</label>
+        <div class="service-pills">
+          <div class="service-pill selected" onclick="togglePill(this)">Gel Manicure</div>
+          <div class="service-pill" onclick="togglePill(this)">Classic Manicure</div>
+          <div class="service-pill" onclick="togglePill(this)">Gel Pedicure</div>
+          <div class="service-pill" onclick="togglePill(this)">Classic Pedicure</div>
+          <div class="service-pill" onclick="togglePill(this)">Nail Extensions</div>
+          <div class="service-pill" onclick="togglePill(this)">Nail Art</div>
+          <div class="service-pill" onclick="togglePill(this)">Removal</div>
+          <div class="service-pill" onclick="togglePill(this)">Paraffin Wax</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Date</label><input class="form-input" type="date" id="modal-date"></div>
+        <div class="form-group"><label class="form-label">Time</label>
+          <select class="form-select"><option>09:00 AM</option><option>09:30 AM</option><option>10:00 AM</option><option selected>11:00 AM</option><option>11:30 AM</option><option>12:00 PM</option><option>12:30 PM</option><option>01:00 PM</option><option>01:30 PM</option><option>02:00 PM</option><option>02:30 PM</option><option>03:00 PM</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Contact Number</label><input class="form-input" type="tel" placeholder="0917 000 0000"></div>
+      <div class="form-group"><label class="form-label">Assign Technician</label>
+        <select class="form-select"><option>Dave</option><option>Jeremiah</option><option>Raniel</option><option>Yrhavon</option><option>Karl</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Notes</label><input class="form-input" type="text" placeholder="Allergies, preferences, nail shape..."></div>
+    </div>
+    <div class="modal-footer"><button class="btn-ghost" onclick="closeModal()">Cancel</button><button class="btn-primary" onclick="saveAppt()">Book Appointment 💅</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✓ Saved successfully! 🎉</div>
+
+<script>
+// ── Date ──
+let currentDate = new Date();
+function formatDate(d){return d.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});}
+function updateDateDisplay(){document.getElementById('display-date').textContent=formatDate(currentDate);}
+function changeDay(d){currentDate.setDate(currentDate.getDate()+d);updateDateDisplay();}
+function goToday(){currentDate=new Date();updateDateDisplay();}
+updateDateDisplay();
+document.getElementById('modal-date').value=new Date().toISOString().split('T')[0];
+
+// ── Calendar Grid ──
+const HOURS=['9 AM','9:30','10 AM','10:30','11 AM','11:30','12 PM','12:30','1 PM','1:30','2 PM','2:30','3 PM','3:30','4 PM','4:30','5 PM','5:30','6 PM'];
+const appts=[[0,4,3,'Sofia Reyes','Gel Mani + Art','dave'],[0,8,2,'Ellen Cruz','Pedicure','dave'],[0,13,2,'Anne Sy','Nail Art','dave'],[1,2,2,'Tanya Go','Nail Extensions','jeremiah'],[1,5,3,'Lia Santos','Classic Pedi','jeremiah'],[1,10,2,'Kim Dy','Gel Manicure','jeremiah'],[1,14,2,'Cara B.','Removal + Gel','jeremiah'],[2,1,2,'Rose Lim','Manicure','raniel'],[2,7,3,'Dana Flores','Extensions','raniel'],[2,14,2,'Cora Tan','Gel Pedi','raniel'],[3,0,2,'Iris Ong','Classic Mani','yrhavon'],[3,4,2,'Cris Santos','Nail Art','yrhavon'],[3,8,3,'Mara Diaz','Gel Mani','yrhavon'],[3,13,2,'Bella Cruz','Pedicure','yrhavon'],[4,2,2,'Lena Go','Classic Mani','karl'],[4,6,3,'Joy Sy','Gel Extensions','karl']];
+const grid=document.getElementById('grid-body');
+for(let t=0;t<HOURS.length;t++){
+  const tl=document.createElement('div');tl.className='time-label';tl.textContent=HOURS[t];grid.appendChild(tl);
+  for(let s=0;s<5;s++){
+    const slot=document.createElement('div');slot.className='time-slot half-line';
+    const a=appts.find(ap=>ap[0]===s&&ap[1]===t);
+    if(a){const b=document.createElement('div');b.className=`appt ${a[5]}`;b.style.top='4px';b.style.height=`${a[2]*74-8}px`;b.innerHTML=`<div class="appt-client">${a[3]}</div><div class="appt-service">${a[4]}</div><div class="appt-time">${HOURS[a[1]]} · ${a[2]*30}min</div>`;b.onclick=e=>e.stopPropagation();slot.appendChild(b);}
+    slot.onclick=e=>{if(e.target===slot)openModal();};grid.appendChild(slot);
+  }
+}
+function updateNowLine(){const el=document.querySelector('.now-line');if(el)el.remove();const n=new Date();const m=(n.getHours()-9)*60+n.getMinutes();if(m<0||m>570)return;const l=document.createElement('div');l.className='now-line';l.style.top=`${(m/30)*74}px`;l.style.left='60px';grid.appendChild(l);}
+updateNowLine();setInterval(updateNowLine,60000);
+
+// ── Navigation ──
+function showView(name,el){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const t=document.getElementById(`view-${name}`);if(t)t.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(el)el.classList.add('active');
+  if(name==='reports')setTimeout(drawChart,100);
+}
+
+// ── Panel tabs ──
+function switchTab(el,tabId){
+  document.querySelectorAll('.panel-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');
+  ['tab-today','tab-queue'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById(tabId).style.display='block';
+}
+function selectAppt(el){document.querySelectorAll('#view-calendar .card').forEach(a=>a.classList.remove('selected'));el.classList.add('selected');}
+function selectClient(el){document.querySelectorAll('.client-row').forEach(a=>a.classList.remove('selected'));el.classList.add('selected');}
+
+// ── Modal ──
+function openModal(){document.getElementById('modal').classList.add('open');}
+function openWalkinModal(){document.getElementById('modal').classList.add('open');}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+function handleOverlayClick(e){if(e.target===document.getElementById('modal'))closeModal();}
+function saveAppt(){closeModal();showToast();}
+function togglePill(el){el.classList.toggle('selected');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg||'✓ Saved successfully! 🎉';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+
+// ── Editable staff names ──
+function editName(id){
+  const el=document.getElementById(`name-${id}`);
+  if(el.tagName==='SPAN'){
+    const v=el.textContent;const inp=document.createElement('input');inp.className='edit-name-input';inp.value=v;
+    inp.onblur=()=>{el.textContent=inp.value||v;inp.replaceWith(el);};
+    inp.onkeydown=e=>{if(e.key==='Enter')inp.blur();};
+    el.replaceWith(inp);inp.focus();
+  }
+}
+
+// ── Chart ──
+let chartInstance=null;
+const chartData={
+  daily:{labels:['9AM','10AM','11AM','12PM','1PM','2PM','3PM','4PM','5PM','6PM'],data:[0,420,680,950,820,1100,890,760,640,190],title:'Revenue by Hour — Today, Feb 18'},
+  weekly:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],data:[6200,7100,5800,7400,8100,9800,4200],title:'Revenue by Day — This Week'},
+  monthly:{labels:['Jan 1','Jan 8','Jan 15','Jan 22','Jan 29','Feb 5','Feb 12','Feb 18'],data:[38000,42000,45000,39000,51000,47000,53000,48000],title:'Revenue — Last 8 Weeks'}
+};
+let currentPeriod='daily';
+
+function switchChartPeriod(el,period){
+  document.querySelectorAll('.chart-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');
+  currentPeriod=period;drawChart();
+}
+
+function drawChart(){
+  const d=chartData[currentPeriod];
+  document.getElementById('chart-title').textContent=d.title;
+  const canvas=document.getElementById('mainChart');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.parentElement.clientWidth-40;const H=200;
+  canvas.width=W;canvas.height=H;
+  ctx.clearRect(0,0,W,H);
+  const max=Math.max(...d.data);const n=d.labels.length;
+  const padL=50,padR=20,padT=16,padB=40;
+  const bW=W-padL-padR;const bH=H-padT-padB;
+  // Grid lines
+  for(let i=0;i<=4;i++){
+    const y=padT+bH-(bH/4)*i;
+    ctx.strokeStyle='#cce8cd';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-padR,y);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='#5a7d5c';ctx.font='700 11px Nunito,sans-serif';ctx.textAlign='right';
+    ctx.fillText('₱'+(Math.round(max/4*i/100)*100).toLocaleString(),padL-6,y+4);
+  }
+  // Bar chart
+  const bGap=8;const bWidth=(bW/n)-bGap;
+  d.data.forEach((val,i)=>{
+    const x=padL+(bW/n)*i+bGap/2;const barH=(val/max)*bH;const y=padT+bH-barH;
+    const grad=ctx.createLinearGradient(0,y,0,padT+bH);
+    grad.addColorStop(0,'#3d9e47');grad.addColorStop(1,'#9eeaa2');
+    ctx.fillStyle=grad;ctx.beginPath();
+    ctx.roundRect?ctx.roundRect(x,y,bWidth,barH,5):ctx.rect(x,y,bWidth,barH);
+    ctx.fill();
+    ctx.fillStyle='#2d7a35';ctx.font='700 11px Nunito,sans-serif';ctx.textAlign='center';
+    ctx.fillText(d.labels[i],x+bWidth/2,H-padB+16);
+    if(val>0){ctx.fillStyle='#1a5e21';ctx.font='700 10px Nunito,sans-serif';ctx.fillText('₱'+(val>=1000?(val/1000).toFixed(1)+'k':val),x+bWidth/2,y-4);}
+  });
+}
+setTimeout(drawChart,200);
+window.addEventListener('resize',()=>{if(document.getElementById('view-reports').classList.contains('active'))drawChart();});
+</script>
+</body>
+</html>
